@@ -6,16 +6,17 @@
   <title>KHOROS Tecnologia — Plataforma de Psicologia Online</title>
   <style>
     :root {
-      --bg-page: #f7f8fa;
+      --bg-page: #f6f7f4;
       --bg-card: #ffffff;
-      --primary: #1b365d;
-      --primary-light: #2b5085;
-      --accent: #2a7b6f;
-      --accent-hover: #216359;
-      --text-main: #1f2937;
-      --text-muted: #5b6472;
-      --border: #e2e8f0;
-      --radius: 12px;
+      --bg-soft: #eef1ea;
+      --primary: #3b4a34;
+      --primary-hover: #2c3826;
+      --accent: #5a724e;
+      --text-main: #1f261c;
+      --text-muted: #586353;
+      --border: #dce2d6;
+      --radius-lg: 16px;
+      --radius-md: 10px;
     }
 
     * {
@@ -52,18 +53,38 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .brand-text strong {
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: 0.5px;
-      text-decoration: none;
     }
 
-    .brand span {
+    .brand-text span {
       font-weight: 400;
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-left: 0.4rem;
     }
 
     .nav-actions {
@@ -97,33 +118,37 @@
       color: var(--primary);
     }
 
-    .btn-paciente {
-      background-color: var(--accent);
+   .btn-paciente {
+      background-color: var(--primary);
       color: #ffffff;
     }
 
     .btn-paciente:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--primary-hover);
+    }
+
+    .btn-paciente:hover {
+      background-color: var(--primary);
     }
 
     .btn-psicologo {
       background-color: #ffffff;
       color: var(--primary);
-      border-color: #cbd5e1;
+      border-color: var(--border);
     }
 
     .btn-psicologo:hover {
-      background-color: #eef2f7;
+      background-color: var(--bg-soft);
     }
 
     .btn-empresa {
-      background-color: #f1f5f9;
-      color: #334155;
-      border-color: #cbd5e1;
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .btn-empresa:hover {
-      background-color: #e2e8f0;
+      background-color: var(--primary-hover);
     }
 
     .btn-sistema {
@@ -132,12 +157,12 @@
     }
 
     .btn-sistema:hover {
-      background-color: var(--primary-light);
+      background-color: var(--primary-hover);
     }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #1b365d 0%, #24487a 100%);
+      background: linear-gradient(135deg, #2c3826 0%, #3b4a34 100%);
       color: #ffffff;
       padding: 4rem 1.5rem 4.25rem;
       text-align: center;
@@ -165,7 +190,7 @@
 
     .hero p {
       font-size: 1.08rem;
-      color: #e2e8f0;
+      color: #eef1ea;
       margin-bottom: 1.75rem;
     }
 
@@ -175,7 +200,7 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: #dce2d6;
     }
 
     .hero-pills span {
@@ -202,9 +227,9 @@
     .portal-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 1.75rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 25px rgba(31, 38, 28, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -213,7 +238,7 @@
 
     .portal-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+      box-shadow: 0 14px 30px rgba(31, 38, 28, 0.09);
     }
 
     .portal-card.borda-paciente {
@@ -225,7 +250,7 @@
     }
 
     .portal-card.borda-empresa {
-      border-top: 5px solid #475569;
+      border-top: 5px solid var(--primary-hover);
     }
 
     .tag {
@@ -240,17 +265,17 @@
 
     .tag-paciente {
       color: var(--accent);
-      background: #e6f4f1;
+      background: var(--bg-soft);
     }
 
     .tag-psicologo {
       color: var(--primary);
-      background: #e8eef6;
+      background: var(--bg-soft);
     }
 
     .tag-empresa {
-      color: #334155;
-      background: #f1f5f9;
+      color: var(--primary-hover);
+      background: var(--bg-soft);
     }
 
     .portal-card h2 {
@@ -338,7 +363,13 @@
   <!-- Cabeçalho -->
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">KHOROS <span>Tecnologia</span></a>
+      <a href="index.html" class="brand">
+        <img src="imagens/logo-khoros.png" alt="Logotipo KHOROS Tecnologia" class="brand-logo" />
+        <span class="brand-text">
+          <strong>KHOROS</strong>
+          <span>Tecnologia</span>
+        </span>
+      </a>
       <div class="nav-actions">
         <a href="paciente.html" class="btn btn-nav-link">Sou Paciente</a>
         <a href="psicologo.html" class="btn btn-nav-link">Sou Profissional</a>
@@ -392,7 +423,7 @@
           <h2>Para Empresas (NR-1)</h2>
           <p>Apoie a adequação da sua empresa à gestão de riscos psicossociais da NR-1 oferecendo aos colaboradores um canal de psicoterapia online com sigilo técnico garantido.</p>
         </div>
-        <a href="empresas.html" class="btn btn-empresa" style="width: 100%; background-color: #334155; color: #ffffff; border-color: #334155; padding: 0.72rem 1rem;">Conhecer solução NR-1</a>
+        <a href="empresas.html" class="btn btn-empresa" style="width: 100%; padding: 0.72rem 1rem;">Conhecer solução NR-1</a>
       </article>
     </div>
   </section>

@@ -6,17 +6,22 @@
   <title>KHOROS Tecnologia — Saúde Mental Corporativa e Adequação à NR-1</title>
   <style>
     :root {
-      --bg-page: #f7f8fa;
+      --bg-page: #f6f7f4;
       --bg-card: #ffffff;
-      --primary: #1b365d;
-      --primary-light: #2b5085;
-      --accent: #2a7b6f;
-      --corp: #334155;
-      --corp-hover: #1e293b;
-      --text-main: #1f2937;
-      --text-muted: #5b6472;
-      --border: #e2e8f0;
-      --radius: 12px;
+      --bg-soft: #eef1ea;
+      --primary: #3b4a34;
+      --primary-hover: #2c3826;
+      --accent: #5a724e;
+      --corp: #3b4a34;
+      --corp-hover: #2c3826;
+      --text-main: #1f261c;
+      --text-muted: #586353;
+      --border: #dce2d6;
+      --danger: #b43c3c;
+      --success-bg: #e7f2e4;
+      --success-text: #274721;
+      --radius-lg: 16px;
+      --radius-md: 10px;
     }
 
     * {
@@ -52,18 +57,38 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .brand-text strong {
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: 0.5px;
-      text-decoration: none;
     }
 
-    .brand span {
+    .brand-text span {
       font-weight: 400;
       font-size: 0.95rem;
       color: var(--text-muted);
-      margin-left: 0.4rem;
     }
 
     .nav-actions {
@@ -86,13 +111,13 @@
     }
 
     .btn-voltar {
-      background-color: #f1f5f9;
+      background-color: var(--bg-soft);
       color: var(--primary);
-      border-color: #cbd5e1;
+      border-color: var(--border);
     }
 
     .btn-voltar:hover {
-      background-color: #e2e8f0;
+      background-color: var(--border);
     }
 
     .btn-sistema {
@@ -101,11 +126,11 @@
     }
 
     .btn-sistema:hover {
-      background-color: var(--primary-light);
+      background-color: var(--primary-hover);
     }
 
     .sub-hero {
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      background: linear-gradient(135deg, #2c3826 0%, #3b4a34 100%);
       color: #ffffff;
       padding: 2.75rem 1.5rem;
       text-align: center;
@@ -127,7 +152,7 @@
     }
 
     .sub-hero p {
-      color: #e2e8f0;
+      color: #eef1ea;
       max-width: 720px;
       margin: 0 auto;
       font-size: 1.02rem;
@@ -149,7 +174,7 @@
     .pilar-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 1.15rem;
     }
 
@@ -168,9 +193,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-top: 5px solid var(--corp);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 2rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 16px rgba(31, 38, 28, 0.04);
     }
 
     .form-group {
@@ -194,7 +219,7 @@
     input, select, textarea {
       width: 100%;
       padding: 0.7rem 0.85rem;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
@@ -232,8 +257,8 @@
       margin-top: 1rem;
       padding: 1rem;
       border-radius: 8px;
-      background-color: #e6f4f1;
-      color: #164e45;
+      background-color: var(--success-bg);
+      color: var(--success-text);
       font-weight: 600;
       text-align: center;
     }
@@ -244,7 +269,7 @@
       padding: 1rem;
       border-radius: 8px;
       background-color: #fee2e2;
-      color: #991b1b;
+      color: var(--danger);
       font-weight: 600;
       text-align: center;
     }
@@ -269,7 +294,13 @@
 
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">KHOROS <span>Tecnologia</span></a>
+      <a href="index.html" class="brand">
+        <img src="imagens/logo-khoros.png" alt="Logotipo KHOROS Tecnologia" class="brand-logo" />
+        <span class="brand-text">
+          <strong>KHOROS</strong>
+          <span>Tecnologia</span>
+        </span>
+      </a>
       <div class="nav-actions">
         <a href="index.html" class="btn btn-voltar">← Voltar ao início</a>
         <a href="https://prontuario-mvp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sistema">Entrar no Sistema</a>

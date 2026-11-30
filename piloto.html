@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa Piloto 90 Dias — KHOROS Tecnologia</title>
+  <meta name="description" content="Inscreva-se no Programa Piloto gratuito de 90 dias da KHOROS Tecnologia para psicólogos com CRP ativo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f6f7f4;
+      --bg-card: #ffffff;
+      --bg-soft: #eef1ea;
+      --primary: #3b4a34;
+      --primary-hover: #2c3826;
+      --accent: #5a724e;
+      --text-main: #1f261c;
+      --text-muted: #586353;
+      --border: #dce2d6;
+      --danger: #b43c3c;
+      --success-bg: #e7f2e4;
+      --success-text: #274721;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior institucional */
+    .top-bar {
+      background-color: var(--primary);
+      color: #f3f5f0;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .top-bar a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Conteúdo principal */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--bg-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+    }
+
+    /* Pilares do Piloto */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pillar-card h3 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* Card do Formulário + Termo */
+    .form-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 40px);
+      box-shadow: 0 8px 28px rgba(31, 38, 28, 0.04);
+    }
+
+    .section-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    label span.req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background-color: #fcfdfb;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(90, 114, 78, 0.14);
+      background-color: #ffffff;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Checkboxes de público */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .chip-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #fcfdfb;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip-check input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Bloco do Termo de Adesão */
+    .terms-box-wrapper {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .terms-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .terms-header h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .terms-version {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: var(--bg-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .terms-scroll {
+      background-color: #fafbf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      max-height: 270px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .terms-scroll h4 {
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin: 12px 0 4px;
+    }
+
+    .terms-scroll h4:first-child {
+      margin-top: 0;
+    }
+
+    .terms-scroll p {
+      margin-bottom: 8px;
+      color: #364032;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .consent-label input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.995);
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.success {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b9d6b2;
+    }
+
+    .status-msg.error {
+      display: block;
+      background-color: #fbeaea;
+      color: #7c2424;
+      border: 1px solid #e5b7b7;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--primary);
+      color: #dce3d5;
+      padding: 36px 20px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-top strong {
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #dce3d5;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: #b8c4ae;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    Precisa de apoio emocional imediato? <strong>CVV 188</strong> (24h, gratuito) · <a href="https://www.cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a> · Emergência: <strong>SAMU 192</strong>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="imagens/logo-khoros.png" alt="Logotipo KHOROS Tecnologia" class="brand-logo" />
+        <div class="brand-text">
+          <strong>KHOROS</strong>
+          <span>tecnologia</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="https://blog.khorosicp.online" target="_blank" rel="noopener">Blog</a>
+        <a href="#formulario-piloto">Inscrição Piloto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Programa Piloto · 90 Dias Gratuitos</span>
+      <h1>Construa conosco a infraestrutura ética da psicologia online</h1>
+      <p>
+        Participe do grupo inicial de psicólogos parceiros da <strong>KHOROS Tecnologia</strong>.
+        Durante 90 dias, utilize a plataforma sem mensalidade, sem comissão por sessão e com total autonomia sobre seus honorários e sua prática clínica.
+      </p>
+    </section>
+
+    <section class="pillars" aria-label="Pilares do Programa Piloto">
+      <div class="pillar-card">
+        <h3>100% Gratuito por 90 Dias</h3>
+        <p>Zero mensalidade e zero taxa ou repasse sobre o valor das suas sessões durante todo o período de validação.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Autonomia Clínica e Financeira</h3>
+        <p>Você define seus horários, sua abordagem e o valor dos seus honorários diretamente com o paciente.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Rigor Ético e CRP Ativo</h3>
+        <p>Ambiente construído em conformidade com o Código de Ética do Psicólogo, resoluções do CFP e LGPD.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Construção Colaborativa</h3>
+        <p>Seu feedback direto orienta a evolução das ferramentas clínicas, agenda e conexões corporativas (NR-1).</p>
+      </div>
+    </section>
+
+    <section class="form-wrapper" id="formulario-piloto">
+      <h2 class="section-title">Ficha de Adesão ao Programa Piloto</h2>
+      <p class="section-subtitle">Preencha seus dados profissionais e leia atentamente o Termo de Adesão abaixo para concluir sua inscrição.</p>
+
+      <form id="pilotoForm" name="piloto-khoros-90d" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="piloto-khoros-90d" />
+        <input type="hidden" id="aceiteTimestamp" name="aceite_timestamp" value="" />
+        <input type="hidden" id="versaoTermo" name="versao_termo" value="v1.0-2026" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="nome">Nome completo <span class="req">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: Dra. Ana Clara Souza" required />
+          </div>
+
+          <div class="field">
+            <label for="crp">Registro no CRP (Região/Número) <span class="req">*</span></label>
+            <input type="text" id="crp" name="crp" placeholder="Ex.: CRP 06/123456" required />
+            <span class="hint">O registro será conferido no cadastro oficial do CFP/CRP antes da liberação.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">E-mail profissional <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="seuemail@dominio.com.br" required />
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp para contato <span class="req">*</span></label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="abordagem">Abordagem teórica principal</label>
+            <input type="text" id="abordagem" name="abordagem" placeholder="Ex.: TCC, Psicanálise, Fenomenologia, Sistêmica..." />
+          </div>
+
+          <div class="field">
+            <label for="disponibilidade">Disponibilidade semanal estimada <span class="req">*</span></label>
+            <select id="disponibilidade" name="disponibilidade" required>
+              <option value="">Selecione uma opção</option>
+              <option value="ate-5h">Até 5 horas semanais</option>
+              <option value="5-a-10h">De 5 a 10 horas semanais</option>
+              <option value="10-a-20h">De 10 a 20 horas semanais</option>
+              <option value="mais-20h">Acima de 20 horas semanais</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Público que você atende atualmente</label>
+          <div class="checkbox-grid">
+            <label class="chip-check"><input type="checkbox" name="publico[]" value="Adultos" /> Adultos</label>
+            <label class="chip-check"><input type="checkbox" name="publico[]" value="Adolescentes" /> Adolescentes</label>
+            <label class="chip-check"><input type="checkbox" name="publico[]" value="Idosos" /> Idosos</label>
+            <label class="chip-check"><input type="checkbox" name="publico[]" value="Casais e Famílias" /> Casais e Famílias</label>
+            <label class="chip-check"><input type="checkbox" name="publico[]" value="Saúde Ocupacional / NR-1" /> Saúde Ocupacional / NR-1</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="observacoes">Expectativas ou dúvidas sobre o piloto (opcional)</label>
+          <textarea id="observacoes" name="observacoes" rows="3" placeholder="Conte brevemente o que você mais valoriza em uma plataforma de atendimento online..."></textarea>
+        </div>
+
+        <!-- Termo de Adesão -->
+        <div class="terms-box-wrapper">
+          <div class="terms-header">
+            <h3>Termo de Adesão e Parâmetros do Programa Piloto (90 Dias)</h3>
+            <span class="terms-version">Versão 1.0 · Nov/2026</span>
+          </div>
+
+          <div class="terms-scroll" role="region" aria-label="Texto integral do Termo de Adesão">
+            <h4>1. Objeto e Duração do Programa Piloto</h4>
+            <p>
+              O presente Termo regula a adesão voluntária do(a) profissional de Psicologia inscrito(a) ao <strong>Programa Piloto da KHOROS Tecnologia</strong>, com duração determinada de <strong>90 (noventa) dias corridos</strong>, contados a partir da data de liberação oficial do acesso ao ambiente de produção da plataforma.
+            </p>
+
+            <h4>2. Gratuidade e Condições Após os 90 Dias</h4>
+            <p>
+              Durante todo o período de 90 (noventa) dias do Programa Piloto, o(a) profissional terá <strong>isenção integral de assinatura mensal e de qualquer comissão ou taxa por sessão realizada</strong>. Ao término dos 90 dias, a KHOROS Tecnologia apresentará com antecedência mínima de 15 (quinze) dias os planos comerciais de assinatura vigentes, cabendo exclusivamente ao(à) profissional optar pela contratação ou encerrar sua conta sem qualquer multa, cobrança retroativa ou fidelidade.
+            </p>
+
+            <h4>3. Natureza da Plataforma e Autonomia Profissional</h4>
+            <p>
+              A KHOROS Tecnologia atua exclusivamente como infraestrutura tecnológica de conexão, agendamento e ambiente de videoconferência, não configurando clínica de psicologia, operadora de plano de saúde ou vínculo empregatício. O(A) profissional mantém <strong>plena independência técnica, ética e financeira</strong>, definindo livremente o valor de seus honorários, forma de recebimento direto com o paciente, agenda e condução clínica, em estrita observância ao Código de Ética Profissional do Psicólogo e às resoluções do Conselho Federal de Psicologia (CFP) sobre atendimento mediado por Tecnologias da Informação e Comunicação.
+            </p>
+
+            <h4>4. Regularidade do Registro no CRP</h4>
+            <p>
+              O(A) participante declara possuir inscrição ativa, regular e sem impedimentos éticos junto ao respectivo Conselho Regional de Psicologia (CRP), autorizando a KHOROS Tecnologia a realizar a conferência pública do registro cadastral como requisito para ativação do perfil.
+            </p>
+
+            <h4>5. Compromisso de Feedback e Melhoria Contínua</h4>
+            <p>
+              Em contrapartida à gratuidade concedida no período experimental, o(a) profissional compromete-se a utilizar as funcionalidades disponibilizadas e responder a breves
