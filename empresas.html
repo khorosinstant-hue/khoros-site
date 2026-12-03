@@ -1,634 +1,211 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHOROS tecnologia — Painel NR-1, Checklist Trimestral e Contexto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHOROS tecnologia — Saúde Mental Corporativa e Adequação à NR-1</title>
   <style>
     :root {
-      --bg: #f4f6f3;
-      --surface: #ffffff;
-      --surface-alt: #eef3ed;
-      --text: #1c2620;
-      --muted: #55635a;
-      --border: #d5dfd3;
-      --primary: #3f5e47;
-      --primary-hover: #324c39;
-      --primary-soft: #e6efe6;
-      --accent: #2f6f5e;
+      --bg-page: #f6f7f4;
+      --bg-card: #ffffff;
+      --bg-soft: #eef1ea;
+      --primary: #3b4a34;
+      --primary-hover: #2c3826;
+      --primary-soft: #e7f0e4;
+      --accent: #5a724e;
+      --corp: #3b4a34;
+      --corp-hover: #2c3826;
+      --text-main: #1f261c;
+      --text-muted: #586353;
+      --border: #dce2d6;
+      --danger: #b43c3c;
+      --danger-bg: #fee2e2;
       --warn: #9a5b13;
       --warn-bg: #fef3c7;
-      --high: #a62626;
-      --high-bg: #fee2e2;
-      --ok: #25603d;
-      --ok-bg: #dff2e6;
-      --radius: 12px;
+      --success-bg: #e7f2e4;
+      --success-text: #274721;
+      --radius-lg: 16px;
+      --radius-md: 10px;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
     .crisis-bar {
-      background: #e8efe7;
+      background-color: var(--bg-soft);
       border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 0.5rem 1rem;
       text-align: center;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .crisis-bar a {
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .topbar {
-      background: var(--surface);
+    header {
+      background-color: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.08rem;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .brand-text strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text span {
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
       align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
-    select, button {
-      font: inherit;
+    .btn {
+      display: inline-block;
+      padding: 0.58rem 1rem;
       border-radius: 8px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-    }
-
-    select {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    button.btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      cursor: pointer;
+      font-size: 0.88rem;
       font-weight: 600;
-    }
-
-    button.btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    button.btn-secondary {
-      background: var(--surface);
-      color: var(--primary);
-      border-color: var(--primary);
       cursor: pointer;
-      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
     }
 
-    button.btn-secondary:hover {
-      background: var(--primary-soft);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 20px 48px;
-      display: grid;
-      gap: 24px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 1px 2px rgba(28, 38, 32, 0.04);
-    }
-
-    .card h2, .card h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .kpi-value {
-      font-size: 1.7rem;
-      font-weight: 700;
+    .btn-voltar {
+      background-color: var(--bg-soft);
       color: var(--primary);
-      margin: 4px 0;
+      border-color: var(--border);
+    }
+
+    .btn-voltar:hover {
+      background-color: var(--border);
+    }
+
+    .btn-sistema {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-sistema:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .sub-hero {
+      background: linear-gradient(135deg, #2c3826 0%, #3b4a34 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      margin-bottom: 2.25rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.83rem;
+      margin-bottom: 0.75rem;
     }
 
-    .badge-high { background: var(--high-bg); color: var(--high); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); }
-    .badge-ok   { background: var(--ok-bg); color: var(--ok); }
-    .badge-info { background: var(--primary-soft); color: var(--primary); }
-
-    .factor-row {
-      margin: 14px 0;
+    .sub-hero h1 {
+      font-size: 1.95rem;
+      margin-bottom: 0.5rem;
     }
 
-    .factor-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.94rem;
+    .sub-hero p {
+      color: #eef1ea;
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: 1.02rem;
     }
 
-    .bar-track {
-      height: 10px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3.5rem;
     }
 
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
     }
 
-    .context-card {
-      border-left: 5px solid var(--accent);
-      background: linear-gradient(180deg, #ffffff 0%, #f5f9f6 100%);
-    }
-
-    .context-meta {
-      background: var(--surface-alt);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-size: 0.9rem;
-    }
-
-    .checklist-group {
+    .pilar-box {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 14px;
-      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
     }
 
-    .checklist-group-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .question-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 7px 0;
-      border-top: 1px dashed var(--border);
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .question-item:first-of-type {
-      border-top: none;
-    }
-
-    .question-item input {
-      margin-top: 3px;
-      accent-color: var(--primary);
-    }
-
-    .summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--primary-soft);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-top: 14px;
-      font-size: 0.92rem;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--ok);
-      font-weight: 600;
-      min-height: 20px;
-    }
-
-    .site-footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      padding: 0 20px 32px;
-    }
-
-    .site-footer a {
+    .pilar-box h4 {
       color: var(--primary);
-      font-weight: 600;
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="crisis-bar">
-    Apoio imediato e gratuito: <strong>CVV 188</strong> (24h · <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>) · Emergências: <strong>SAMU 192</strong> · Dados coletivos e preventivos (NR-1); não substitui acompanhamento clínico.
-  </div>
-
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M24 25C18 14 7 11 6 19C5 26 14 31 24 26Z" stroke="#3f5e47" stroke-width="2.4" fill="#e6efe6"/>
-        <path d="M24 25C30 14 41 11 42 19C43 26 34 31 24 26Z" stroke="#3f5e47" stroke-width="2.4" fill="#e6efe6"/>
-        <path d="M24 27C19 29 13 35 16 39C19 42 23 36 24 28Z" stroke="#3f5e47" stroke-width="2.2" fill="#e6efe6"/>
-        <path d="M24 27C29 29 35 35 32 39C29 42 25 36 24 28Z" stroke="#3f5e47" stroke-width="2.2" fill="#e6efe6"/>
-        <line x1="24" y1="15" x2="24" y2="39" stroke="#3f5e47" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="13" cy="21" r="1.8" fill="#3f5e47"/>
-        <circle cx="35" cy="21" r="1.8" fill="#3f5e47"/>
-      </svg>
-      <div>
-        <div class="brand-title">KHOROS tecnologia</div>
-        <div class="brand-sub">Módulo NR-1, Checklist Trimestral e Contexto Organizacional</div>
-      </div>
-    </a>
-
-    <div class="controls">
-      <label for="cenarioSelect" class="muted">Cenário simulado:</label>
-      <select id="cenarioSelect">
-        <option value="operacao">Logística e Operação (3º Trimestre)</option>
-        <option value="administrativo">Administrativo e Atendimento (3º Trimestre)</option>
-      </select>
-      <a class="btn-secondary" href="nr1-checklist.html" style="text-decoration:none; padding:8px 12px; border-radius:8px; font-size:0.9rem;">
-        Abrir Checklist
-      </a>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- 1. INDICADORES CONSOLIDADOS NR-1 -->
-    <section class="card">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <h2>Painel de Indicadores Psicossociais (NR-1 / PGR)</h2>
-          <p class="muted" id="cenarioDescricao">Dados agregados e anonimizados para acompanhamento preventivo.</p>
-        </div>
-        <span class="badge badge-info" id="corteAnonimato">Anonimização ativa: mín. 5 respostas/setor</span>
-      </div>
-
-      <div class="grid-4" style="margin-top: 16px;">
-        <div class="card" style="padding:14px; background:var(--surface-alt);">
-          <div class="muted">Adesão ao Checklist Trimestral</div>
-          <div class="kpi-value" id="kpiAdesao">78%</div>
-          <div class="muted" id="kpiAdesaoDetalhe">140 de 180 colaboradores</div>
-        </div>
-        <div class="card" style="padding:14px; background:var(--surface-alt);">
-          <div class="muted">Acolhimentos no Período</div>
-          <div class="kpi-value" id="kpiSessoes">42</div>
-          <div class="muted" id="kpiSessoesDetalhe">19 pessoas acolhidas (sigilo total)</div>
-        </div>
-        <div class="card" style="padding:14px; background:var(--surface-alt);">
-          <div class="muted">Fator Crítico Principal</div>
-          <div class="kpi-value" id="kpiPrincipal" style="font-size:1.25rem;">Ritmo e Metas</div>
-          <div class="muted" id="kpiPrincipalDetalhe">47% de incidência nos alertas</div>
-        </div>
-        <div class="card" style="padding:14px; background:var(--surface-alt);">
-          <div class="muted">Ações Preventivas Sugeridas</div>
-          <div class="kpi-value" id="kpiAcoes">3</div>
-          <div class="muted">Prontas para registro no PGR</div>
-        </div>
-      </div>
-
-      <div id="fatoresContainer" style="margin-top: 18px;"></div>
-
-      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);">
-        <h3>Recomendações para o Plano de Ação (PGR)</h3>
-        <ul id="recomendacoesLista" style="margin: 8px 0 0; padding-left: 20px;"></ul>
-      </div>
-    </section>
-
-    <!-- 2. CARTÃO DE CONTEXTO DA EMPRESA PARA O PSICÓLOGO -->
-    <section class="card context-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h3>Cartão de Contexto da Empresa (Visão do Psicólogo)</h3>
-        <span class="badge badge-ok">Sem identificação do paciente</span>
-      </div>
-      <p class="muted">
-        Exibido ao profissional antes do atendimento de um colaborador da empresa parceira, trazendo apenas o cenário coletivo recente — nunca dados individuais ou prontuário de terceiros.
-      </p>
-
-      <div class="context-meta" id="contextoEmpresaBox"></div>
-    </section>
-
-    <!-- 3. CONFIGURADOR DO CHECKLIST TRIMESTRAL (RH) -->
-    <section class="card">
-      <h2>Configurador do Checklist Trimestral (Seleção pelo RH)</h2>
-      <p class="muted">
-        Selecione quais perguntas farão parte do ciclo trimestral desta empresa. Ao salvar, o checklist reflete automaticamente essa seleção.
-      </p>
-
-      <div id="checklistBuilder"></div>
-
-      <div class="summary-bar">
-        <div>
-          <strong id="contadorPerguntas">0 perguntas selecionadas</strong>
-          <span class="muted" id="tempoEstimado"> (~0 min de resposta)</span>
-        </div>
-        <div class="actions-row">
-          <button type="button" class="btn-secondary" id="btnRestaurarPadrao">Restaurar padrão</button>
-          <button type="button" class="btn-primary" id="btnSalvarConfig">Salvar seleção do trimestre</button>
-        </div>
-      </div>
-      <div class="status-msg" id="statusConfig"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    KHOROS tecnologia · <a href="index.html">Site Institucional</a> · <a href="nr1-checklist.html">Checklist Trimestral</a>
-  </footer>
-
-  <script>
-    const padraoIds = ["q1", "q2", "q3", "q4", "q5", "q6", "q7"];
-
-    const cenarios = {
-      operacao: {
-        descricao: "Unidade Operacional — Ciclo Trimestral | Dados consolidados sem identificação individual.",
-        adesao: "78%",
-        adesaoDetalhe: "140 de 180 colaboradores responderam",
-        sessoes: "42",
-        sessoesDetalhe: "19 colaboradores únicos acolhidos",
-        principal: "Ritmo e Metas",
-        principalDetalhe: "47% de incidência agregada",
-        acoes: "3",
-        fatores: [
-          { nome: "Sobrecarga de ritmo, turnos e pressão por metas", pct: 47, nivel: "Alto", badge: "badge-high" },
-          { nome: "Sono, fadiga mental e recuperação pós-expediente", pct: 37, nivel: "Moderado", badge: "badge-warn" },
-          { nome: "Comunicação com liderança e clareza de orientações", pct: 26, nivel: "Moderado", badge: "badge-warn" },
-          { nome: "Apoio entre colegas e ambiente de equipe", pct: 15, nivel: "Estável", badge: "badge-ok" }
-        ],
-        recomendacoes: [
-          "Revisar distribuição de carga e pausas nos turnos com maior volume de horas extras.",
-          "Realizar alinhamento prático com lideranças de linha sobre metas e comunicação.",
-          "Manter divulgação clara de que o canal de acolhimento psicológico é sigiloso e não passa pelo RH."
-        ],
-        contextoHtml: `
-          <strong>Empresa parceira:</strong> Rede Operacional Parceira (Setor: Logística / Turnos)<br/>
-          <strong>Panorama coletivo do trimestre:</strong> Maior frequência de relatos ligados a pressão por prazos/metas (47%) e cansaço/sono (37%).<br/>
-          <strong>Nota ética:</strong> Você não recebe nenhuma informação prévia sobre quem é o paciente nem sobre seu histórico antes da escuta clínica.
-        `
-      },
-      administrativo: {
-        descricao: "Escritório e Atendimento — Ciclo Trimestral | Dados consolidados sem identificação individual.",
-        adesao: "85%",
-        adesaoDetalhe: "68 de 80 colaboradores responderam",
-        sessoes: "18",
-        sessoesDetalhe: "9 colaboradores únicos acolhidos",
-        principal: "Comunicação / Mudanças",
-        principalDetalhe: "39% de incidência agregada",
-        acoes: "2",
-        fatores: [
-          { nome: "Mudanças de processos, ferramentas e prioridades", pct: 39, nivel: "Moderado", badge: "badge-warn" },
-          { nome: "Acúmulo de demandas simultâneas e interrupções", pct: 33, nivel: "Moderado", badge: "badge-warn" },
-          { nome: "Autonomia para organizar a rotina diária", pct: 20, nivel: "Estável", badge: "badge-ok" },
-          { nome: "Sono e descanso fora do horário de trabalho", pct: 18, nivel: "Estável", badge: "badge-ok" }
-        ],
-        recomendacoes: [
-          "Consolidar prioridades semanais para reduzir troca constante de tarefas.",
-          "Estabelecer janelas claras de resposta para mensagens e demandas urgentes."
-        ],
-        contextoHtml: `
-          <strong>Empresa parceira:</strong> Unidade Administrativa Parceira (Setor: Serviços / Atendimento)<br/>
-          <strong>Panorama coletivo do trimestre:</strong> Destaque para adaptações a novos processos (39%) e acúmulo de tarefas simultâneas (33%).<br/>
-          <strong>Nota ética:</strong> Panorama exclusivamente organizacional; a escuta e o prontuário pertencem ao vínculo clínico com o paciente.
-        `
-      }
-    };
-
-    const bancoPerguntas = [
-      {
-        eixo: "Carga, Ritmo e Metas",
-        itens: [
-          { id: "q1", texto: "O ritmo de trabalho exigido no meu setor costuma ficar acima do suportável ao longo da semana." },
-          { id: "q2", texto: "As metas ou prazos cobrados frequentemente exigem prolongar jornada ou acelerar em excesso." },
-          { id: "q3", texto: "Consigo fazer as pausas previstas durante o expediente sem sensação de culpa ou cobrança." }
-        ]
-      },
-      {
-        eixo: "Recuperação, Sono e Fadiga",
-        itens: [
-          { id: "q4", texto: "Termino o expediente com exaustão mental que dificulta desligar-me do trabalho." },
-          { id: "q5", texto: "Tenho percebido alterações no meu sono associadas a preocupações do dia a dia profissional." }
-        ]
-      },
-      {
-        eixo: "Liderança, Clareza e Relações",
-        itens: [
-          { id: "q6", texto: "As orientações sobre o que é esperado de mim no trabalho são claras e coerentes." },
-          { id: "q7", texto: "Sinto liberdade para apontar dificuldades operacionais ou excesso de demanda à liderança." },
-          { id: "q8", texto: "O clima de respeito e cooperação entre os colegas de equipe facilita a rotina." }
-        ]
-      }
-    ];
-
-    function carregarSelecaoSalva() {
-      try {
-        const salvo = JSON.parse(localStorage.getItem("khoros_nr1_perguntas_ativas"));
-        if (Array.isArray(salvo) && salvo.length > 0) {
-          return new Set(salvo);
-        }
-      } catch (e) {}
-      return new Set(padraoIds);
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
     }
 
-    const selecionadas = carregarSelecaoSalva();
-
-    function contarRespostasSimuladasDoSetor(setorChave) {
-      try {
-        const historico = JSON.parse(localStorage.getItem("khoros_nr1_respostas") || "[]");
-        if (!Array.isArray(historico)) return 0;
-        return historico.filter(item => item && item.setor === setorChave).length;
-      } catch (e) {
-        return 0;
-      }
+    .pilar-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
-    function renderCenario() {
-      const chave = document.getElementById("cenarioSelect").value;
-      const d = cenarios[chave];
-      const extrasSimulados = contarRespostasSimuladasDoSetor(chave);
-
-      document.getElementById("cenarioDescricao").textContent =
-        extrasSimulados > 0
-          ? `${d.descricao} (+${extrasSimulados} ${extrasSimulados === 1 ? "resposta simulada" : "respostas simuladas"} neste navegador)`
-          : d.descricao;
-
-      document.getElementById("kpiAdesao").textContent = d.adesao;
-      document.getElementById("kpiAdesaoDetalhe").textContent =
-        extrasSimulados > 0
-          ? `${d.adesaoDetalhe} · +${extrasSimulados} no teste local`
-          : d.adesaoDetalhe;
-
-      document.getElementById("kpiSessoes").textContent = d.sessoes;
-      document.getElementById("kpiSessoesDetalhe").textContent = d.sessoesDetalhe;
-      document.getElementById("kpiPrincipal").textContent = d.principal;
-      document.getElementById("kpiPrincipalDetalhe").textContent = d.principalDetalhe;
-      document.getElementById("kpiAcoes").textContent = d.acoes;
-      document.getElementById("contextoEmpresaBox").innerHTML = d.contextoHtml;
-
-      const fatoresEl = document.getElementById("fatoresContainer");
-      fatoresEl.innerHTML = d.fatores.map(f => `
-        <div class="factor-row">
-          <div class="factor-header">
-            <span><strong>${f.nome}</strong></span>
-            <span><span class="badge ${f.badge}">${f.nivel}</span> &nbsp;<strong>${f.pct}%</strong></span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" style="width:${f.pct}%"></div>
-          </div>
-        </div>
-      `).join("");
-
-      const recEl = document.getElementById("recomendacoesLista");
-      recEl.innerHTML = d.recomendacoes.map(r => `<li style="margin-bottom:6px;">${r}</li>`).join("");
-    }
-
-    function atualizarContador() {
-      const total = selecionadas.size;
-      const minutos = Math.max(1, Math.ceil(total * 0.25));
-      document.getElementById("contadorPerguntas").textContent =
-        `${total} ${total === 1 ? "pergunta selecionada" : "perguntas selecionadas"}`;
-      document.getElementById("tempoEstimado").textContent =
-        ` (~${minutos} ${minutos === 1 ? "minuto" : "minutos"} estimados de resposta)`;
-    }
-
-    function renderChecklistBuilder() {
-      const container = document.getElementById("checklistBuilder");
-      container.innerHTML = bancoPerguntas.map(grupo => {
-        const perguntasHtml = grupo.itens.map(item => {
-          const checked = selecionadas.has(item.id) ? "checked" : "";
-          return `
-            <label class="question-item">
-              <input type="checkbox" data-qid="${item.id}" ${checked} />
-              <span>${item.texto}</span>
-            </label>
-          `;
-        }).join("");
-
-        return `
-          <div class="checklist-group">
-            <div class="checklist-group-header">
-              <span>${grupo.eixo}</span>
-              <span class="badge badge-info">${grupo.itens.length} opções</span>
-            </div>
-            ${perguntasHtml}
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll("input[type='checkbox']").forEach(cb => {
-        cb.addEventListener("change", (e) => {
-          const id = e.target.getAttribute("data-qid");
-          if (e.target.checked) selecionadas.add(id);
-          else selecionadas.delete(id);
-          document.getElementById("statusConfig").textContent = "";
-          atualizarContador();
-        });
-      });
-
-      atualizarContador();
-    }
-
-    document.getElementById("cenarioSelect").addEventListener("change", renderCenario);
-
-    document.getElementById("btnSalvarConfig").addEventListener("click", () => {
-      const total = selecionadas.size;
-      const statusEl = document.getElementById("statusConfig");
-      if (total === 0) {
-        statusEl.style.color = "var(--high)";
-        statusEl.textContent = "Selecione ao menos 1 pergunta antes de salvar a configuração do trimestre.";
-        return;
-      }
-      localStorage.setItem("khoros_nr1_perguntas_ativas", JSON.stringify(Array.from(selecionadas)));
-      statusEl.style.color = "var(--ok)";
-      statusEl.textContent = `Seleção salva (${total} perguntas ativas). O checklist já vai exibir essas perguntas.`;
-    });
-
-    document.getElementById("btnRestaurarPadrao").addEventListener("click", () => {
-      selecionadas.clear();
-      padraoIds.forEach(id => selecionadas.add(id));
-      localStorage.setItem("khoros_nr1_perguntas_ativas", JSON.stringify(padraoIds));
-      renderChecklistBuilder();
-      const statusEl = document.getElementById("statusConfig");
-      statusEl.style.color = "var(--ok)";
-      statusEl.textContent = "Configuração padrão restaurada (7 perguntas ativas).";
-    });
-
-    renderCenario();
-    renderChecklistBuilder();
-  </script>
-</body>
-</html>
+    /* MÓDULO INTERATIVO NR-1 (ABAS EXCLUSIVAS) */
